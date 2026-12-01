@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="site.css">
+  <title>Prototype — Recovering an editable Chinese title</title>
+</head>
+<body>
+<main class="report">
+<nav class="links" aria-label="Project"><a href="index.html">Unlimited SVG Text</a></nav>
+<h1>Prototype — Recovering an editable Chinese title</h1>
+<p><code>cjyhjy</code> published a sample titled <code>图像与向量</code> and its MLX BF16 SVG. The model drew the Chinese characters as paths, and the author’s OCR readback of the rendered result was <code>图与量</code>. <a href="https://github.com/cjyhjy/unlimited-svg-apple-silicon/blob/c714957eedf747a102cc04218ec86fb3ff894479/BENCHMARK.md#%E6%B8%B2%E6%9F%93%E6%96%87%E5%AD%97%E5%9B%9E%E8%AF%BB">Author’s benchmark</a> · <a href="https://github.com/cjyhjy/unlimited-svg-apple-silicon/blob/c714957eedf747a102cc04218ec86fb3ff894479/benchmarks/outputs/mlx-bf16/text.svg">Published SVG</a></p>
+<p>We manually selected the title’s path group, read the original image with Vision, and wrote the five characters back as one editable SVG text element. We verified editability by changing a single character and rendering it again. Pixels outside the title matched the published SVG’s render. This experiment uses a separate prototype from the adjacent-swap CLI.</p>
+<p><img src="assets/chinese-title-recovery.png" alt="Three matching crops show the original Chinese title, the published rendering with distorted glyph outlines, and the restored editable title." /></p>
+<p><a href="release-report.html">Back to the release report</a></p>
+</main>
+</body>
+</html>

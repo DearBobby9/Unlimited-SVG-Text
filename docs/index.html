@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="site.css">
+  <title>Unlimited SVG Text</title>
+  <meta name="description" content="Local SVG generation and short-label repair on Apple Silicon.">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Unlimited SVG Text</h1>
+    <p class="lede">Local SVG generation and short-label repair on Apple Silicon.</p>
+    <nav class="links" aria-label="On this site">
+      <a href="#quick-start">Quick Start</a>
+      <a href="#edit">Edit a label</a>
+      <a href="release-report.html">Read the report</a>
+    </nav>
+  </header>
+  <figure class="comparison">
+    <img width="1440" height="1172" src="assets/text-repair-comparison.png" alt="Original gene regulation diagram, baseline SVG, and repaired SVG. Enlarged callouts show two character swaps corrected in place.">
+  </figure>
+  <section id="quick-start">
+    <h2>Repair an existing SVG</h2>
+    <p id="repair-instructions">On macOS, install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> and save <code>repair.py</code> next to your source image and SVG. Run this command with your filenames.</p>
+    <pre><code id="repair-command">uv run --no-build --script repair.py image.png existing.svg repaired.svg</code></pre>
+    <p><code>uv</code> sets up Python and prebuilt Apple Vision bindings. The repair works without Xcode or model weights.</p>
+    <nav class="links" aria-label="Repair options">
+      <a id="repair-download" href="downloads/v0.1.0/repair.py" download>Download repair.py</a>
+      <a href="release-report.html#try-it-on-your-mac">Run full image-to-SVG generation</a>
+    </nav>
+  </section>
+  <section id="edit">
+    <h2>Edit a real SVG label</h2>
+    <p>In this development example, matching editable labels went from <span class="result">7 of 9 to 9 of 9</span>. This live crop comes from the repaired SVG.</p>
+    <div class="editor">
+      <div class="label-preview" id="label-preview"></div>
+      <div class="controls">
+        <label for="label-text">Pink gene label</label>
+        <div class="control-row">
+          <input id="label-text" value="GA3Ox1,2" maxlength="16" spellcheck="false" autocomplete="off">
+          <button id="reset-label" type="button">Reset</button>
+        </div>
+        <p class="hint">Type to edit the text in place.</p>
+      </div>
+    </div>
+    <nav class="links" aria-label="Sample downloads">
+      <a href="examples/gene-regulation.jpg" download>Original image</a>
+      <a href="examples/gene-regulation-baseline.svg" download>Baseline SVG</a>
+      <a href="examples/gene-regulation-repaired.svg" download>Repaired SVG</a>
+    </nav>
+  </section>
+</main>
+<footer>
+  Diagram adapted from Figure 6 of <a href="https://doi.org/10.3390/ijms23147940">Li et al. (2022)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+</footer>
+<template id="sample-svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="apexFill" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e3e5cc"/>
+      <stop offset=".45" stop-color="#ebe0d9"/>
+      <stop offset="1" stop-color="#e5ddd2"/>
+    </linearGradient>
+    <radialGradient id="apexGreen">
+      <stop stop-color="#cce2b4" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#dce4c9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stemFill" x1="0" y1="0" x2="1" y2=".2">
+      <stop stop-color="#b1ae70"/>
+      <stop offset="1" stop-color="#757c24"/>
+    </linearGradient>
+    <linearGradient id="leafFill" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#438b25"/>
+      <stop offset=".5" stop-color="#2c861b"/>
+      <stop offset="1" stop-color="#008500"/>
+    </linearGradient>
+    <linearGradient id="petalFill" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f6749b"/>
+      <stop offset=".6" stop-color="#ffb7c4"/>
+      <stop offset="1" stop-color="#ffebb5"/>
+    </linearGradient>
+    <linearGradient id="sepalFill" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#9fc318"/>
+      <stop offset="1" stop-color="#4a8a04"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#111" font-size="110.64453125%"/>
+    </marker>
+    <marker id="redArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#f31920" font-size="110.64453125%"/>
+    </marker>
+    <marker id="yellowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#eff33d" font-size="110.64453125%"/>
+    </marker>
+    <g id="sunSymbol">
+      <path d="M158-36 165-15 181-25 177-7 194 0 177 7 182 25 165 19 158 37 152 19 134 25 138 7 121 0 138-7 133-25 151-18Z" fill="#ffe12b"/>
+      <circle r="17" fill="#ffdb16" cx="158"/>
+      <circle r="12" fill="#ffdf22" cx="158"/>
+    </g>
+    <g id="clockSymbol" fill="white" stroke="#111" stroke-width="1">
+      <circle r="18" cx="158"/>
+      <path d="M158-15V-11M166-13 163-9M172-7 168-5M174 0H170M172 7 168 5M166 13 163 9M158 15V11M150 13 153 9M144 7 148 5M143 0H147M144-7 148-5M150-13 153-9" fill="none"/>
+      <path d="M158-11V0L151 7" fill="none"/>
+      <circle cx="158" cy="1" r="1" fill="#111" stroke="none"/>
+    </g>
+    <g id="lightningSymbol">
+      <path d="M158 0 151 12 163 19 160 22 175 31 170 33 189 45 177 29 178 25Z" fill="#008dde"/>
+    </g>
+  </defs>
+
+  <g id="background">
+    <path d="M158 0H866V1024H158Z" fill="#fff"/>
+  </g>
+
+  <g id="plant-stem">
+    <path d="M551 429C552 470 560 525 560 576L561 650 588 666C592 603 588 515 584 439L576 428Z" fill="url(#stemFill)"/>
+    <path d="M561 573C540 579 512 592 480 604L456 620C496 612 531 600 565 589Z" fill="#537b1e"/>
+  </g>
+
+  <g id="shoot-apical-meristem">
+    <path d="M552 440C551 419 544 404 524 395 486 384 410 380 365 366 333 356 310 312 303 274 296 245 297 210 303 191 308 172 324 164 336 175 352 190 355 210 383 224 360 201 356 185 370 164 389 136 425 125 448 140L465 155C460 135 480 118 504 110 540 96 592 98 625 108 655 116 675 135 667 155L660 170C680 150 700 130 725 135 752 139 775 164 770 188 767 203 757 214 748 224 770 214 780 198 789 183 799 164 816 168 826 180 839 198 835 234 831 260 826 295 811 333 789 352 770 370 740 373 707 380 666 388 625 390 600 409 588 418 584 430 584 440Z" fill="url(#apexFill)"/>
+    <path d="M303 247C296 215 301 174 321 171 333 166 343 180 352 196 367 220 382 225 390 230 352 226 325 230 303 247Z" fill="url(#apexGreen)"/>
+    <path d="M650 156C670 122 712 124 740 137 770 150 784 180 765 205 740 183 697 161 650 156Z" fill="url(#apexGreen)"/>
+    <path d="M642 233C675 189 768 189 805 210 837 230 827 290 799 321 763 350 690 333 660 297Z" fill="url(#apexGreen)"/>
+  </g>
+
+  <g id="flower">
+    <path d="M565 72C565 59 570 41 576 28 580 30 579 36 577 42L571 73Z" fill="url(#sepalFill)"/>
+    <path d="M564 55C556 49 554 40 556 32 559 26 566 27 571 27 578 53 574 60 569 73L562 74Z" fill="url(#sepalFill)"/>
+    <path d="M562 35C557 35 551 29 549 23L545 18 551 17C548 13 554 12 559 12 564 8 569 12 573 11 580 8 585 12 583 17 588 20 583 25 579 28 576 36 570 40 562 35Z" fill="url(#petalFill)"/>
+    <path d="M548 20C554 19 559 24 561 30L564 42C555 38 549 33 548 27Z" fill="#ffb8c8"/>
+    <path d="M557 14C563 12 571 38 567 42 562 37 559 30 552 27 557 24 558 20 557 14Z" fill="#ffadc0"/>
+    <path d="M564 14C571 11 579 17 579 24 576 30 571 35 569 42 565 35 571 28 569 23Z" fill="#ffd4d9"/>
+    <path d="M577 20C583 18 585 23 585 27L579 28C577 32 574 36 573 42L569 42C570 32 573 27 577 20Z" fill="#f8e3bd"/>
+    <path d="M551 25C557 25 562 30 564 38 564 32 564 24 560 21Z" fill="#f882a5"/>
+    <path d="M567 23C564 27 567 34 569 40 571 34 574 28 573 24Z" fill="#ffe3d7"/>
+    <path d="M560 70 564 58 568 61 571 72 567 77Z" fill="#37830a"/>
+    <path d="M562 55 555 45 557 44 565 53ZM569 55 576 43 578 45 573 60Z" fill="#8dae24"/>
+  </g>
+
+  <g id="apical-promoting-signals" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M567 108V83" stroke="#f31920" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#redArrow)"/>
+    <path d="M503 377C440 360 401 300 403 225 402 160 432 100 495 70" stroke="#ff8b8b" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#redArrow)"/>
+    <path d="M616 378C680 360 729 293 728 223 728 155 696 100 635 69" stroke="#ff8b8b" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#redArrow)"/>
+    <path d="M490 160C496 131 520 118 546 126" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+    <path d="M642 160C637 131 612 118 584 126" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+    <path d="M562 137V172M569 137V172" stroke="#111" stroke-width="1" stroke-dasharray="5 4"/>
+    <path d="M480 233C460 220 465 201 488 189" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+    <path d="M659 232C670 211 657 196 642 189" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+    <path d="M473 260C480 295 512 312 545 293" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+    <path d="M591 195C625 220 636 270 612 310L592 333" stroke="#111" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+    <path d="M565 303V323" stroke="#111" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <path d="M588 293C610 312 616 339 606 368" stroke="#111" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+    <path d="M541 340C525 346 520 360 520 375" stroke="#111" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+    <path d="M523 380C540 355 569 352 588 368" stroke="#111" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+    <path d="M589 390C576 404 555 400 540 390" stroke="#111" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+  </g>
+
+  <g id="apical-gene-labels" font-family="Times New Roman, Times, serif" text-anchor="middle" fill="#111" font-size="14">
+    <path d="M552 118H580V135H552Z" fill="#f28c7b"/>
+    <ellipse cx="490" cy="178" rx="46" ry="11" fill="#f5a7e5"/>
+    <ellipse cx="565" cy="187" rx="28" ry="12" fill="#6df58b"/>
+    <ellipse cx="644" cy="178" rx="46" ry="11" fill="#c49be4"/>
+    <ellipse cx="475" cy="249" rx="25" ry="10" fill="#92d0df"/>
+    <ellipse cx="660" cy="248" rx="25" ry="10" fill="#58d2cb"/>
+    <ellipse cx="567" cy="286" rx="20" ry="11" fill="#00c2f3"/>
+    <ellipse cx="568" cy="339" rx="25" ry="11" fill="#f3000b"/>
+    <ellipse cx="545" cy="380" rx="22" ry="10" fill="#f7a4ea"/>
+    <ellipse cx="591" cy="380" rx="22" ry="10" fill="#f4fa28"/>
+    <text x="567" y="131" font-size="13" data-ocr="GA">GA</text>
+    <text x="490" y="182" font-size="13" data-ocr="GA3Ox1,2">GA3Ox1,2</text>
+    <text x="565" y="191" font-size="13" data-ocr="DELLA">DELLA</text>
+    <text x="644" y="182" font-size="13" data-ocr="GA2Oox2">GA2Oox2</text>
+    <text x="475" y="253" font-size="13" data-ocr="GhTEM">GhTEM</text>
+    <text x="660" y="252" font-size="13" data-ocr="GhSVP">GhSVP</text>
+    <text x="567" y="290" font-size="13" data-ocr="GhFT">GhFT</text>
+    <text x="568" y="343" font-size="13" data-ocr="GhSOC1">GhSOC1</text>
+    <text x="545" y="384" font-size="13" data-ocr="GhLFY">GhLFY</text>
+    <text x="591" y="384" font-size="13" data-ocr="GhAP1">GhAP1</text>
+  </g>
+
+  <g id="leaf">
+    <path d="M193 688C220 682 240 660 260 640 290 612 333 595 370 592 395 589 404 598 410 620L416 642C425 636 425 627 440 621 480 602 525 610 560 627 592 641 610 660 616 690 621 712 633 737 630 753 629 761 620 757 610 755L570 755C571 777 576 800 569 821 560 844 544 860 541 880 538 895 545 911 535 916 525 919 520 888 510 881 501 875 496 886 485 881 475 875 470 875 465 888 456 916 440 933 415 947 390 961 360 971 343 991 336 999 331 1002 328 993 324 975 310 967 300 951 285 929 283 904 288 880L297 860C290 852 280 864 268 866 250 866 234 858 218 864 222 840 217 820 220 799 222 775 230 750 234 730 220 716 196 707 192 695 190 692 191 689 193 688Z" fill="url(#leafFill)"/>
+    <path d="M219 686C260 658 300 625 345 621 375 616 400 625 416 647M416 647C450 666 500 666 540 690L595 720M416 647C380 700 360 777 345 850L331 917M416 647C460 700 500 777 522 866" fill="none" stroke="#8ca42b" stroke-width="2" opacity=".25"/>
+    <path d="M249 671C285 647 333 625 375 631M360 755C310 760 270 777 230 808M460 720C505 720 550 736 580 750M400 700C356 700 310 710 271 730" fill="none" stroke="#70a12c" stroke-width="1" opacity=".16"/>
+  </g>
+
+  <g id="transport-pathway" fill="none" stroke="#f1f2e2" stroke-width="2" stroke-dasharray="6 5">
+    <path d="M595 593C571 584 545 600 495 612" marker-end="url(#yellowArrow)"/>
+    <path d="M494 611C530 592 560 592 569 570 578 545 570 480 562 445 558 419 548 406 530 395 512 384 503 370 510 352 517 333 540 320 559 303" marker-end="url(#yellowArrow)"/>
+  </g>
+
+  <g id="leaf-gene-system" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="5 5">
+    <path d="M440 651C480 663 520 690 529 732"/>
+    <path d="M440 651C415 640 395 650 383 660"/>
+    <path d="M440 714C469 710 496 722 512 737" marker-end="url(#arrow)"/>
+    <path d="M387 714C430 696 480 710 512 737" marker-end="url(#arrow)"/>
+    <path d="M387 789C425 808 480 790 512 768" marker-end="url(#arrow)"/>
+    <path d="M387 843C430 870 496 840 520 799 526 789 529 779 529 768"/>
+    <path d="M520 768H538M529 768V779"/>
+  </g>
+
+  <g id="leaf-gene-boxes" font-family="Times New Roman, Times, serif" font-size="18" text-anchor="middle" fill="#102725">
+    <ellipse cx="328" cy="672" rx="61" ry="16" fill="#24b9b4"/>
+    <ellipse cx="331" cy="728" rx="66" ry="16" fill="#6fdfc0"/>
+    <ellipse cx="327" cy="778" rx="66" ry="13" fill="#ff9b7e"/>
+    <ellipse cx="325" cy="832" rx="66" ry="13" fill="#c36c9c"/>
+    <ellipse cx="529" cy="752" rx="32" ry="14" fill="#00c512"/>
+    <text x="328" y="678" data-ocr="GhFKF1">GhFKF1</text>
+    <text x="331" y="734" data-ocr="GhCRY1,2">GhCRY1,2</text>
+    <text x="327" y="783" data-ocr="GhPHYA">GhPHYA</text>
+    <text x="325" y="838" data-ocr="GhPHYB">GhPHYB</text>
+    <text x="529" y="757" data-ocr="GhFT">GhFT</text>
+  </g>
+
+  <g id="environmental-signals" font-size="14">
+    <use href="#sunSymbol" transform="translate(40 507)"/>
+    <use href="#clockSymbol" transform="translate(92 555)"/>
+    <use href="#lightningSymbol" transform="translate(68 614)"/>
+    <use href="#lightningSymbol" transform="translate(68 682) scale(1 -1)"/>
+    <use href="#lightningSymbol" transform="translate(67 728)"/>
+    <use href="#lightningSymbol" transform="translate(65 778)"/>
+    <use href="#sunSymbol" transform="translate(561 777) scale(.38)"/>
+    <use href="#clockSymbol" transform="translate(512 811) scale(.66)"/>
+    <use href="#lightningSymbol" transform="translate(770 828) scale(-.55)"/>
+    <use href="#lightningSymbol" transform="translate(429 850) scale(1 -1)"/>
+    <use href="#lightningSymbol" transform="translate(780 877) scale(-.58)"/>
+  </g>
+
+  <g id="compartment-labels" font-family="Times New Roman, Times, serif" fill="#080808" font-size="14">
+    <text x="284" y="125" font-size="21" font-weight="bold" data-ocr="SAM">SAM</text>
+    <text x="283" y="573" font-size="22" font-weight="bold" data-ocr="Leaf">Leaf</text>
+  </g>
+
+  <g id="legend-symbols" font-size="14">
+    <use href="#lightningSymbol" opacity=".8" transform="translate(612 911) scale(-.55 .55)"/>
+    <path d="M568 963H640V984H568Z" fill="#61bd35"/>
+    <path d="M574 968C588 997 604 985 612 970 618 960 630 970 635 979" fill="none" stroke="#eff3dc" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M599 975H640" fill="none" stroke="#738c36" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#yellowArrow)"/>
+    <path d="M573 997C588 1022 602 1012 611 999 620 987 630 1000 636 1010" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  </g>
+
+  <g id="legend-text" font-family="Times New Roman, Times, serif" font-size="18" fill="#111">
+    <text x="647" y="785" data-ocr=": Light signal">: Light signal</text>
+    <text x="647" y="816" data-ocr=": Circadian clock">: Circadian clock</text>
+    <text x="647" y="840" data-ocr=": Blue light">: Blue light</text>
+    <text x="647" y="869" data-ocr=": Red light">: Red light</text>
+    <text x="647" y="901" data-ocr=": Far red light">: Far red light</text>
+    <text x="647" y="925" data-ocr=": Suggested promoting signal">: Suggested promoting signal</text>
+    <text x="647" y="955" data-ocr=": Suggested promoting signal">: Suggested promoting signal</text>
+    <text x="647" y="979" font-size="17" data-ocr=": Suggested transport pathway">: Suggested transport pathway</text>
+    <text x="647" y="1012" font-size="17" data-ocr=": Suggested inhibiting signal">: Suggested inhibiting signal</text>
+  </g>
+</svg>
+</template>
+</body>
+</html>

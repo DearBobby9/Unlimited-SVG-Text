@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="site.css">
+  <title>Unlimited SVG Text — Local SVG Generation and Short-Label Repair on Apple Silicon</title>
+</head>
+<body>
+<main class="report">
+<nav class="links" aria-label="Project"><a href="index.html">Unlimited SVG Text</a></nav>
+<h1>Unlimited SVG Text — Local SVG Generation and Short-Label Repair on Apple Silicon</h1>
+<p>Unlimited SVG Text turns images into editable SVGs on your Mac. It runs Baidu’s Unlimited-SVG locally with MLX and checks small labels against the source image. On the gene regulation diagram we used to develop the repair, the number of selected editable labels that matched the source went from <strong>7 of 9 to 9 of 9</strong>.</p>
+<h2>Worked example — Two gene labels in context</h2>
+<p>The baseline SVG put both labels in the right places near the top of the diagram. In the pink label, it wrote <code>O3</code> where the source shows <code>3O</code>. In the purple label, it wrote <code>O2</code> where the source shows <code>2O</code>. The repair corrected both pairs in place. All <strong>207 pixels</strong> that differed between the baseline and repaired renders were inside the two marked label regions.</p>
+<p><img src="assets/text-repair-comparison.png" alt="The full gene regulation diagram shown as the original image, baseline SVG, and repaired SVG. Two numbered regions near the top are enlarged below. The pink label changes from GAO3x1,2 to GA3Ox1,2 and the purple label changes from GAO2ox2 to GA2Oox2." /></p>
+<p><em>Both renders start from a single generation with the official BF16 weights. Source image adapted from Figure 6 of <a href="https://www.mdpi.com/1422-0067/23/14/7940">Li et al. (2022)</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</em></p>
+<h2>How text repair works</h2>
+<p>One MLX pass generates the SVG. The repair step uses the SVG’s label coordinates to crop the matching region of the original image. Apple Vision reads that crop, and the repair step uses the reading to check whether a single adjacent swap can correct the SVG label.</p>
+<p><img src="assets/text-repair-workflow.png" alt="Workflow for label 1. The draft SVG supplies the label coordinates. Apple Vision checks the corresponding crop of the source image. The repair step swaps O and 3 in the draft SVG label GAO3x1,2, yielding GA3Ox1,2." /></p>
+<p>For label 1, the repair step uses the crop to confirm the order and swaps the existing <code>O</code> and <code>3</code> in the SVG itself. The corrected <code>GA3Ox1,2</code> remains editable in the same position.</p>
+<p>The first version covers adjacent character swaps in existing horizontal labels that contain ASCII letters and digits. The repair rule requires a unique match at the expected position. This keeps the edits local and leaves missing labels and text drawn as paths to separate methods.</p>
+<p><a href="prototype-chinese-title.html">Experiment log — Recovering an editable Chinese title from a manually selected path group</a></p>
+<h2 id="try-it-on-your-mac">Try it on your Mac</h2>
+<p>With <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installed, <a href="downloads/v0.1.0/repair.py" download="">download repair.py</a> and run it with your source image and existing SVG. The script uses prebuilt Apple Vision bindings and needs neither Xcode nor model weights.</p>
+<pre><code class="language-bash">uv run --no-build --script repair.py image.png existing.svg repaired.svg
+</code></pre>
+<p><a href="index.html#quick-start">Open Quick Start</a> for the browser version and sample downloads.</p>
+<h3>Generate a new SVG</h3>
+<p>On an M5 Pro with 64 GiB of memory, the official short sample decoded at <strong>193.7 tokens/s</strong>. A Shanghai skyline sample generated <strong>15,761 tokens</strong> at <strong>145.5 tokens/s</strong> and produced a renderable SVG. These figures measure model decoding.</p>
+<p>With <code>uv</code> installed, run this from the project checkout or extracted release on Apple Silicon:</p>
+<pre><code class="language-bash">uv run --locked unlimited-svg docs/examples/gene-regulation.jpg --repair-text -o generated.svg
+</code></pre>
+<p>The first run caches about 6.67 GB of official BF16 weights. Subsequent runs can use the local cache. To reproduce just the two repairs using the supplied baseline, run the standalone script on macOS:</p>
+<pre><code class="language-bash">uv run --no-build --script experiments/text_repair.py docs/examples/gene-regulation.jpg docs/examples/gene-regulation-baseline.svg repaired.svg
+</code></pre>
+<p><a href="index.html">Open the browser demo</a> · <a href="examples/gene-regulation.jpg">Source image</a> · <a href="examples/gene-regulation-baseline.svg">Baseline SVG</a> · <a href="examples/gene-regulation-repaired.svg">Repaired SVG</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unlimited-svg-mac"
+version = "0.1.0"
+description = "Local SVG generation and short-label repair on Apple Silicon"
+license = "MIT"
+license-files = ["LICENSE", "notices/*.txt"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "huggingface-hub",
+    "mlx==0.32.5",
+    "mlx-vlm",
+    "numpy",
+    "pillow",
+    "pyobjc-framework-Vision==13.1; sys_platform == 'darwin'",
+    "tokenizers",
+]
+
+[project.scripts]
+unlimited-svg = "unlimited_svg:main"
+unlimited-svg-repair = "experiments.text_repair:main"
+
+[tool.setuptools]
+py-modules = ["unlimited_svg"]
+
+[tool.setuptools.packages.find]
+include = ["experiments"]
+
+[tool.uv.sources]
+mlx-vlm = { url = "https://github.com/Blaizzy/mlx-vlm/archive/c745aa70655fdac34307a6b7471787bd5038a376.tar.gz" }

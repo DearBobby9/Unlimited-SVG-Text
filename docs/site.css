@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  color: #172b29;
+  background: #f6f7f3;
+  font: 1rem/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main, footer { width: min(100% - 2.5rem, 1040px); margin-inline: auto; }
+main { padding-block: 3.5rem 2rem; }
+footer { padding-block: 1rem 2.5rem; color: #4d625c; border-top: 1px solid #cbd5ce; font-size: .88rem; }
+h1, h2 { letter-spacing: -.035em; line-height: 1.11; text-wrap: balance; }
+h1 { margin: 0 0 .8rem; font-size: clamp(2.6rem, 7vw, 5rem); }
+h2 { margin: 0 0 .7rem; font-size: clamp(1.5rem, 3.2vw, 2.15rem); }
+p { margin-top: 0; }
+a { color: #00654d; text-underline-offset: .17em; }
+a:hover { color: #00412f; }
+.lede { max-width: 43rem; font-size: clamp(1.05rem, 2.15vw, 1.28rem); }
+.links { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; margin-block: 1.15rem 1.5rem; }
+.result { font-weight: 700; }
+img { display: block; width: 100%; height: auto; }
+.comparison { margin: 0; border: 1px solid #cbd5ce; border-radius: 1.1rem; overflow: hidden; }
+section { margin-block: 2.4rem; scroll-margin-top: 1rem; }
+.editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, .62fr); gap: 1.35rem; align-items: center; }
+.label-preview { overflow: hidden; border-radius: .8rem; border: 1px solid #cbd5ce; background: #fff; }
+.label-preview svg { display: block; width: 100%; height: auto; }
+.controls label { display: block; margin-bottom: .35rem; font-weight: 650; }
+.control-row { display: flex; flex-wrap: wrap; gap: .55rem; }
+input, button { font: inherit; }
+input { width: min(100%, 14rem); padding: .45rem .65rem; border: 1px solid #80918a; border-radius: .55rem; color: #172b29; background: #fff; }
+button { padding: .45rem .7rem; border: 1px solid #80918a; border-radius: .55rem; background: #e8efe8; color: #172b29; cursor: pointer; }
+:focus-visible { outline: 3px solid #00765b; outline-offset: 3px; }
+.hint { margin: .65rem 0 0; color: #4d625c; font-size: .88rem; }
+code { font: .9em/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; }
+pre { margin: .8rem 0; padding: .85rem 1rem; border-radius: .75rem; background: #e8efe8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.report { max-width: 850px; }
+.report h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
+.report h2 { margin-top: 2rem; }
+.report img { margin: 1.1rem 0 .5rem; border: 1px solid #cbd5ce; border-radius: .85rem; }
+.report em { color: #4d625c; font-size: .92rem; }
+
+@media (max-width: 650px) {
+  main { padding-top: 2rem; }
+  .editor { grid-template-columns: 1fr; }
+}

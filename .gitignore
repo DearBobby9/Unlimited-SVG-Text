@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+.venv/
+.venv-*/
+__pycache__/
+.cache/
+weights/
+outputs/
+*.safetensors
+*.gguf
+*.egg-info/
