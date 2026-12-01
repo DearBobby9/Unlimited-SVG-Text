@@ -14,7 +14,9 @@ The baseline SVG put both labels in the right places near the top of the diagram
 
 With `--repair-text` enabled, one MLX pass generates the SVG before the repair step starts. The standalone `repair.py` command starts from an existing SVG and its source image. Both paths filter for small, horizontal text of 3–14 characters containing both an ASCII letter and a digit. Apple Vision reads a crop of the source image at each eligible label’s position.
 
-![Text enhancement on the gene regulation diagram. Of 26 SVG text elements, six passed the filter and were checked with Apple Vision. Two labels were corrected in place.](assets/text-repair-workflow.png)
+![Text repair workflow. Select small SVG labels, check source crops with Apple Vision, and apply a unique adjacent swap at the matching position.](assets/text-repair-workflow.png)
+
+On the gene regulation diagram, Apple Vision checked 6 of the 26 text elements and the script corrected 2 labels.
 
 For label 1, the repair step uses the crop to confirm the order and swaps the existing `O` and `3` in the SVG itself. The corrected `GA3Ox1,2` remains editable in the same position.
 

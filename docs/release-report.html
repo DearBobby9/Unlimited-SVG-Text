@@ -17,7 +17,8 @@
 <p><em>Both renders start from a single generation with the official BF16 weights. Source image adapted from Figure 6 of <a href="https://www.mdpi.com/1422-0067/23/14/7940">Li et al. (2022)</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</em></p>
 <h2>How text repair works</h2>
 <p>With <code>--repair-text</code> enabled, one MLX pass generates the SVG before the repair step starts. The standalone <code>repair.py</code> command starts from an existing SVG and its source image. Both paths filter for small, horizontal text of 3–14 characters containing both an ASCII letter and a digit. Apple Vision reads a crop of the source image at each eligible label’s position.</p>
-<p><img src="assets/text-repair-workflow.png" alt="Text enhancement on the gene regulation diagram. Of 26 SVG text elements, six passed the filter and were checked with Apple Vision. Two labels were corrected in place." /></p>
+<p><img src="assets/text-repair-workflow.png" alt="Text repair workflow. Select small SVG labels, check source crops with Apple Vision, and apply a unique adjacent swap at the matching position." /></p>
+<p>On the gene regulation diagram, Apple Vision checked 6 of the 26 text elements and the script corrected 2 labels.</p>
 <p>For label 1, the repair step uses the crop to confirm the order and swaps the existing <code>O</code> and <code>3</code> in the SVG itself. The corrected <code>GA3Ox1,2</code> remains editable in the same position.</p>
 <p>The repair applies a change when exactly one adjacent-swap candidate matches at the expected position and the Vision confidence is at least 0.8. In 45 additional image–SVG pairs covering 14 source images, all 72 eligible labels stayed as generated.</p>
 <p><a href="prototype-chinese-title.html">Experiment log — Recovering an editable Chinese title from a manually selected path group</a></p>

@@ -10,7 +10,7 @@ A diagram can look right even when a gene name or dimension has been misread. Un
 
 The center SVG is the model output. On the right, `repair.py` corrects two character swaps in place. On this development diagram, **7 of 9 selected editable labels** matched the source before repair and **9 of 9** matched after. All **207 changed pixels** fell inside the two repaired labels. [Original image](docs/examples/gene-regulation.jpg) · [Baseline SVG](docs/examples/gene-regulation-baseline.svg) · [Repaired SVG](docs/examples/gene-regulation-repaired.svg)
 
-![Text enhancement on the gene regulation diagram. Of 26 SVG text elements, six passed the filter and were checked with Apple Vision. Two labels were corrected in place.](docs/assets/text-repair-workflow.png)
+![Text repair workflow. Select small SVG labels, check source crops with Apple Vision, and apply a unique adjacent swap at the matching position.](docs/assets/text-repair-workflow.png)
 
 ## Quick Start
 
