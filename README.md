@@ -1,4 +1,4 @@
-# Unlimited SVG: Text-Enhanced Edition
+# Unlimited-SVG Text Enhancement · MLX BF16
 
 A diagram can look right even when a gene name or dimension has been misread. Unlimited SVG Text runs Baidu’s image-to-SVG model on Apple Silicon and checks small labels against the original image. Corrections stay in place as editable SVG text.
 
