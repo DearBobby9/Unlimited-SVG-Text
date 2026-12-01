@@ -10,7 +10,7 @@ A diagram can look right even when a gene name or dimension has been misread. Un
 
 The center SVG is the model output. On the right, `repair.py` corrects two character swaps in place. On this development diagram, **7 of 9 selected editable labels** matched the source before repair and **9 of 9** matched after. All **207 changed pixels** fell inside the two repaired labels. [Original image](docs/examples/gene-regulation.jpg) · [Baseline SVG](docs/examples/gene-regulation-baseline.svg) · [Repaired SVG](docs/examples/gene-regulation-repaired.svg)
 
-![How text repair works. The draft SVG supplies the label coordinates, Apple Vision checks the matching crop from the original image, and the repair updates the editable label in place.](docs/assets/text-repair-workflow.png)
+![Text enhancement on the gene regulation diagram. Of 26 SVG text elements, six passed the filter and were checked with Apple Vision. Two labels were corrected in place.](docs/assets/text-repair-workflow.png)
 
 ## Quick Start
 
@@ -38,9 +38,15 @@ For the repacked MLX checkpoint, use the CLI bundled in the [Hugging Face reposi
 
 ## What the repair changes
 
-The repair checks existing horizontal, single-run SVG text labels that contain ASCII letters and digits. It uses label geometry to crop the source image, reads the crop with Apple Vision, and applies a unique, position-matched adjacent character swap. The resulting labels stay editable. If the OCR step fails during full conversion, the CLI saves the baseline SVG and reports the reason.
+Apple Vision reads a source-image crop for each eligible label. The filter selects small, horizontal SVG text of 3–14 characters containing both an ASCII letter and a digit. The tool applies a unique, position-matched adjacent character swap and keeps the label editable. If the OCR step fails during full conversion, the CLI saves the baseline SVG and reports the reason.
 
 Generation defaults to greedy decoding. For photos, `--temperature 0.5 --seed 7` is available. Use `--progress` to see token counts during longer runs. The CLI reports decode speed, time to first token, and peak MLX memory.
+
+## More examples from real images
+
+Two gallery examples show targeted manual repairs of model output. Three road-sign names and two CAD tolerances were transcribed from the original images and restored as editable SVG text. [Road photo](https://github.com/Unlimited-SVG/Unlimited-SVG.github.io/blob/bfb58154c253059689e1cf9da4a1c1829af93cd5/case-gallery/assets/30674b9c42d08596ad408cf3.jpg) · [CAD source](https://github.com/Unlimited-SVG/Unlimited-SVG.github.io/blob/bfb58154c253059689e1cf9da4a1c1829af93cd5/case-gallery/assets/664a0cbccf1f1ea7569de2e3.png)
+
+![Real road-sign and CAD examples. The original crops, baseline SVGs, and targeted manual repairs show three corrected place names and the restored tolerances +0.015 and +0.010.](docs/assets/text-repair-real-cases.png)
 
 [English release report](docs/release-report.md) · [Downloadable samples](docs/examples/)
 

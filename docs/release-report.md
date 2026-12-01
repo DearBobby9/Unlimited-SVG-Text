@@ -12,15 +12,21 @@ The baseline SVG put both labels in the right places near the top of the diagram
 
 ## How text repair works
 
-One MLX pass generates the SVG. The repair step uses the SVG’s label coordinates to crop the matching region of the original image. Apple Vision reads that crop, and the repair step uses the reading to check whether a single adjacent swap can correct the SVG label.
+With `--repair-text` enabled, one MLX pass generates the SVG before the repair step starts. The standalone `repair.py` command starts from an existing SVG and its source image. Both paths filter for small, horizontal text of 3–14 characters containing both an ASCII letter and a digit. Apple Vision reads a crop of the source image at each eligible label’s position.
 
-![Workflow for label 1. The draft SVG supplies the label coordinates. Apple Vision checks the corresponding crop of the source image. The repair step swaps O and 3 in the draft SVG label GAO3x1,2, yielding GA3Ox1,2.](assets/text-repair-workflow.png)
+![Text enhancement on the gene regulation diagram. Of 26 SVG text elements, six passed the filter and were checked with Apple Vision. Two labels were corrected in place.](assets/text-repair-workflow.png)
 
 For label 1, the repair step uses the crop to confirm the order and swaps the existing `O` and `3` in the SVG itself. The corrected `GA3Ox1,2` remains editable in the same position.
 
-The first version checks existing horizontal labels containing ASCII letters and digits. It applies an adjacent character swap when exactly one candidate matches at the expected position. In 45 additional image–SVG pairs covering 14 source images, all 72 eligible labels stayed as generated.
+The repair applies a change when exactly one adjacent-swap candidate matches at the expected position and the Vision confidence is at least 0.8. In 45 additional image–SVG pairs covering 14 source images, all 72 eligible labels stayed as generated.
 
 [Experiment log — Recovering an editable Chinese title from a manually selected path group](prototype-chinese-title.md)
+
+## Real-image case studies
+
+These cases show targeted manual edits to SVGs generated from gallery images. The road sign output misread three place names. The CAD output split two vertical tolerance labels. We transcribed the target text from the originals and edited the SVG labels. The rendering changes stayed inside the two shown regions. [Road photo](https://github.com/Unlimited-SVG/Unlimited-SVG.github.io/blob/bfb58154c253059689e1cf9da4a1c1829af93cd5/case-gallery/assets/30674b9c42d08596ad408cf3.jpg) · [CAD source](https://github.com/Unlimited-SVG/Unlimited-SVG.github.io/blob/bfb58154c253059689e1cf9da4a1c1829af93cd5/case-gallery/assets/664a0cbccf1f1ea7569de2e3.png)
+
+![Real road-sign and CAD examples. The original crops, baseline SVGs, and targeted manual repairs show three corrected place names and the restored tolerances +0.015 and +0.010.](assets/text-repair-real-cases.png)
 
 ## Try it on your Mac
 
