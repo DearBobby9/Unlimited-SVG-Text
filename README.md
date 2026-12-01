@@ -4,7 +4,11 @@ Local SVG generation and short-label repair on Apple Silicon. The CLI runs Baidu
 
 [English release report](docs/release-report.md) · [Browser demo](docs/index.html) · [Downloadable samples](docs/examples/)
 
-In one development example, **7 of 9 matching editable labels became 9 of 9**. Repair corrected two character swaps in place, and all 207 changed render pixels fell inside those two labels.
+## Text repair before and after
+
+![Original gene diagram beside the baseline and repaired SVG renders. The highlighted labels change from GAO3x1,2 to GA3Ox1,2 and from GAO2ox2 to GA2Oox2.](docs/assets/text-repair-comparison.png)
+
+In this development example, **7 of 9 matching editable labels became 9 of 9**. Repair corrected two character swaps in place, and all 207 changed render pixels fell inside those two labels. [Original image](docs/examples/gene-regulation.jpg) · [Baseline SVG](docs/examples/gene-regulation-baseline.svg) · [Repaired SVG](docs/examples/gene-regulation-repaired.svg)
 
 ## Quick Start
 
