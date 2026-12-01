@@ -12,10 +12,10 @@ The center SVG is the model output. On the right, `repair.py` corrects two chara
 
 ## Quick Start
 
-**Repair an existing SVG.** Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on macOS, [download repair.py](docs/downloads/v0.1.0/repair.py), and run it with your original image and SVG. `uv` installs the prebuilt dependencies, and the script prints the edits as JSON. Xcode and model weights are unnecessary for this command.
+**Repair an existing SVG.** Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on macOS and run the versioned script with your original image and SVG. It uses prebuilt Apple Vision bindings and prints the edits as JSON. No Xcode or model weights required.
 
 ```bash
-uv run --no-build --script repair.py image.png existing.svg repaired.svg
+uv run --no-build --script https://github.com/DearBobby9/Unlimited-SVG-Text/releases/download/v0.1.0/repair.py image.png existing.svg repaired.svg
 ```
 
 To reproduce the report from the project checkout or source ZIP, use the included sample:
@@ -24,7 +24,7 @@ To reproduce the report from the project checkout or source ZIP, use the include
 uv run --no-build --script experiments/text_repair.py docs/examples/gene-regulation.jpg docs/examples/gene-regulation-baseline.svg repaired.svg
 ```
 
-**Generate and repair on Apple Silicon.** From the checkout or source ZIP, run the command below. The first run downloads and caches about 6.67 GB of official BF16 weights. This pipeline was verified on an M5 Pro with 64 GiB of unified memory and macOS 27.0.1.
+**Generate and repair on Apple Silicon.** Run this from the checkout or source ZIP. The first run caches about 6.67 GB of Baidu’s official BF16 weights. The repacked MLX checkpoint on Hugging Face runs with the CLI bundled there. We verified the pipeline on an M5 Pro with 64 GiB of unified memory and macOS 27.0.1.
 
 ```bash
 uv run --locked unlimited-svg docs/examples/gene-regulation.jpg --repair-text -o generated.svg
@@ -38,7 +38,7 @@ The repair checks existing horizontal, single-run SVG text labels that contain A
 
 Generation defaults to greedy decoding. For photos, `--temperature 0.5 --seed 7` is available. Use `--progress` to see token counts during longer runs. The CLI reports decode speed, time to first token, and peak MLX memory.
 
-[English release report](docs/release-report.md) · [Browser demo](docs/index.html) · [Downloadable samples](docs/examples/)
+[English release report](docs/release-report.md) · [Downloadable samples](docs/examples/)
 
 ## Source and license
 

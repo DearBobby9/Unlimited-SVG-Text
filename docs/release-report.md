@@ -20,21 +20,23 @@ For label 1, the repair step uses the crop to confirm the order and swaps the ex
 
 The first version covers adjacent character swaps in existing horizontal labels that contain ASCII letters and digits. The repair rule requires a unique match at the expected position. This keeps the edits local and leaves missing labels and text drawn as paths to separate methods.
 
+Across 45 additional image–SVG pairs covering 14 distinct source images, the rule made no edits to 72 eligible labels.
+
 [Experiment log — Recovering an editable Chinese title from a manually selected path group](prototype-chinese-title.md)
 
 ## Try it on your Mac
 
-With [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, [download repair.py](downloads/v0.1.0/repair.py) and run it with your source image and existing SVG. The script uses prebuilt Apple Vision bindings and needs neither Xcode nor model weights.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run the versioned script with your source image and existing SVG. The script uses prebuilt Apple Vision bindings. No Xcode or model weights required.
 
 ```bash
-uv run --no-build --script repair.py image.png existing.svg repaired.svg
+uv run --no-build --script https://github.com/DearBobby9/Unlimited-SVG-Text/releases/download/v0.1.0/repair.py image.png existing.svg repaired.svg
 ```
 
-[Open Quick Start](index.html#quick-start) for the browser version and sample downloads.
+Open `docs/index.html` from the checkout or source ZIP to try the interactive example locally.
 
 ### Generate a new SVG
 
-On an M5 Pro with 64 GiB of memory, the official short sample decoded at **193.7 tokens/s**. A Shanghai skyline sample generated **15,761 tokens** at **145.5 tokens/s** and produced a renderable SVG. These figures measure model decoding.
+On a Mac mini with M5 Pro and 64 GiB of unified memory, the runner loading Baidu’s official BF16 checkpoint rendered all nine gallery inputs at a median decode rate of **105.9 tokens/s** and a peak MLX memory use of **13.16 GiB**. In separate single-image runs, the short sample decoded at **193.7 tokens/s**, and the Shanghai skyline generated **15,761 tokens** at **145.5 tokens/s**. [Case list and timings](https://huggingface.co/Bobby99/Unlimited-SVG-MLX-BF16/blob/main/benchmarks.json)
 
 With `uv` installed, run this from the project checkout or extracted release on Apple Silicon:
 
@@ -48,4 +50,4 @@ The first run caches about 6.67 GB of official BF16 weights. Subsequent runs can
 uv run --no-build --script experiments/text_repair.py docs/examples/gene-regulation.jpg docs/examples/gene-regulation-baseline.svg repaired.svg
 ```
 
-[Open the browser demo](index.html) · [Source image](examples/gene-regulation.jpg) · [Baseline SVG](examples/gene-regulation-baseline.svg) · [Repaired SVG](examples/gene-regulation-repaired.svg)
+[Source image](examples/gene-regulation.jpg) · [Baseline SVG](examples/gene-regulation-baseline.svg) · [Repaired SVG](examples/gene-regulation-repaired.svg)

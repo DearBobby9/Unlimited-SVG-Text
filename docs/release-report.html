@@ -20,14 +20,15 @@
 <p><img src="assets/text-repair-workflow.png" alt="Workflow for label 1. The draft SVG supplies the label coordinates. Apple Vision checks the corresponding crop of the source image. The repair step swaps O and 3 in the draft SVG label GAO3x1,2, yielding GA3Ox1,2." /></p>
 <p>For label 1, the repair step uses the crop to confirm the order and swaps the existing <code>O</code> and <code>3</code> in the SVG itself. The corrected <code>GA3Ox1,2</code> remains editable in the same position.</p>
 <p>The first version covers adjacent character swaps in existing horizontal labels that contain ASCII letters and digits. The repair rule requires a unique match at the expected position. This keeps the edits local and leaves missing labels and text drawn as paths to separate methods.</p>
+<p>Across 45 additional image–SVG pairs covering 14 distinct source images, the rule made no edits to 72 eligible labels.</p>
 <p><a href="prototype-chinese-title.html">Experiment log — Recovering an editable Chinese title from a manually selected path group</a></p>
 <h2 id="try-it-on-your-mac">Try it on your Mac</h2>
-<p>With <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installed, <a href="downloads/v0.1.0/repair.py" download="">download repair.py</a> and run it with your source image and existing SVG. The script uses prebuilt Apple Vision bindings and needs neither Xcode nor model weights.</p>
+<p>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, <a href="downloads/v0.1.0/repair.py" download="">download repair.py</a>, and run it with your source image and existing SVG. The script uses prebuilt Apple Vision bindings. No Xcode or model weights required.</p>
 <pre><code class="language-bash">uv run --no-build --script repair.py image.png existing.svg repaired.svg
 </code></pre>
 <p><a href="index.html#quick-start">Open Quick Start</a> for the browser version and sample downloads.</p>
 <h3>Generate a new SVG</h3>
-<p>On an M5 Pro with 64 GiB of memory, the official short sample decoded at <strong>193.7 tokens/s</strong>. A Shanghai skyline sample generated <strong>15,761 tokens</strong> at <strong>145.5 tokens/s</strong> and produced a renderable SVG. These figures measure model decoding.</p>
+<p>On a Mac mini with M5 Pro and 64 GiB of unified memory, the runner loading Baidu’s official BF16 checkpoint rendered all nine gallery inputs at a median decode rate of <strong>105.9 tokens/s</strong> and a peak MLX memory use of <strong>13.16 GiB</strong>. In separate single-image runs, the short sample decoded at <strong>193.7 tokens/s</strong>, and the Shanghai skyline generated <strong>15,761 tokens</strong> at <strong>145.5 tokens/s</strong>. <a href="https://huggingface.co/Bobby99/Unlimited-SVG-MLX-BF16/blob/main/benchmarks.json">Case list and timings</a></p>
 <p>With <code>uv</code> installed, run this from the project checkout or extracted release on Apple Silicon:</p>
 <pre><code class="language-bash">uv run --locked unlimited-svg docs/examples/gene-regulation.jpg --repair-text -o generated.svg
 </code></pre>
