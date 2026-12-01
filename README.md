@@ -10,6 +10,8 @@ A diagram can look right even when a gene name or dimension has been misread. Un
 
 The center SVG is the model output. On the right, `repair.py` corrects two character swaps in place. On this development diagram, **7 of 9 selected editable labels** matched the source before repair and **9 of 9** matched after. All **207 changed pixels** fell inside the two repaired labels. [Original image](docs/examples/gene-regulation.jpg) · [Baseline SVG](docs/examples/gene-regulation-baseline.svg) · [Repaired SVG](docs/examples/gene-regulation-repaired.svg)
 
+![How text repair works. The draft SVG supplies the label coordinates, Apple Vision checks the matching crop from the original image, and the repair updates the editable label in place.](docs/assets/text-repair-workflow.png)
+
 ## Quick Start
 
 **Repair an existing SVG.** Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on macOS and run the versioned script with your original image and SVG. It uses prebuilt Apple Vision bindings and prints the edits as JSON. No Xcode or model weights required.
