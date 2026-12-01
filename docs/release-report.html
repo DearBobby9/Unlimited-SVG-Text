@@ -19,8 +19,7 @@
 <p>One MLX pass generates the SVG. The repair step uses the SVG’s label coordinates to crop the matching region of the original image. Apple Vision reads that crop, and the repair step uses the reading to check whether a single adjacent swap can correct the SVG label.</p>
 <p><img src="assets/text-repair-workflow.png" alt="Workflow for label 1. The draft SVG supplies the label coordinates. Apple Vision checks the corresponding crop of the source image. The repair step swaps O and 3 in the draft SVG label GAO3x1,2, yielding GA3Ox1,2." /></p>
 <p>For label 1, the repair step uses the crop to confirm the order and swaps the existing <code>O</code> and <code>3</code> in the SVG itself. The corrected <code>GA3Ox1,2</code> remains editable in the same position.</p>
-<p>The first version covers adjacent character swaps in existing horizontal labels that contain ASCII letters and digits. The repair rule requires a unique match at the expected position. This keeps the edits local and leaves missing labels and text drawn as paths to separate methods.</p>
-<p>Across 45 additional image–SVG pairs covering 14 distinct source images, the rule made no edits to 72 eligible labels.</p>
+<p>The first version checks existing horizontal labels containing ASCII letters and digits. It applies an adjacent character swap when exactly one candidate matches at the expected position. In 45 additional image–SVG pairs covering 14 source images, all 72 eligible labels stayed as generated.</p>
 <p><a href="prototype-chinese-title.html">Experiment log — Recovering an editable Chinese title from a manually selected path group</a></p>
 <h2 id="try-it-on-your-mac">Try it on your Mac</h2>
 <p>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, <a href="downloads/v0.1.0/repair.py" download="">download repair.py</a>, and run it with your source image and existing SVG. The script uses prebuilt Apple Vision bindings. No Xcode or model weights required.</p>

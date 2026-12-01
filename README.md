@@ -1,6 +1,6 @@
-# Unlimited SVG Text
+# Unlimited SVG: Text-Enhanced Edition
 
-Fix swapped characters in editable Unlimited-SVG labels on macOS. Generate new SVGs on Apple Silicon with Baidu’s original BF16 weights and MLX.
+A diagram can look right even when a gene name or dimension has been misread. Unlimited SVG Text runs Baidu’s image-to-SVG model on Apple Silicon and checks small labels against the original image. Corrections stay in place as editable SVG text.
 
 [![Hugging Face · MLX BF16](https://img.shields.io/badge/Hugging_Face-%F0%9F%A4%97_MLX_BF16-FFD21E)](https://huggingface.co/Bobby99/Unlimited-SVG-MLX-BF16)
 
@@ -24,13 +24,15 @@ To reproduce the report from the project checkout or source ZIP, use the include
 uv run --no-build --script experiments/text_repair.py docs/examples/gene-regulation.jpg docs/examples/gene-regulation-baseline.svg repaired.svg
 ```
 
-**Generate and repair on Apple Silicon.** Run this from the checkout or source ZIP. The first run caches about 6.67 GB of Baidu’s official BF16 weights. The repacked MLX checkpoint on Hugging Face runs with the CLI bundled there. We verified the pipeline on an M5 Pro with 64 GiB of unified memory and macOS 27.0.1.
+**Generate and repair on Apple Silicon.** Run this from the checkout or source ZIP. It generates an SVG with Baidu’s official BF16 weights and checks its labels in one command. The first run caches about 6.67 GB of weights.
 
 ```bash
 uv run --locked unlimited-svg docs/examples/gene-regulation.jpg --repair-text -o generated.svg
 ```
 
 Use a new output filename for each run. Replace the sample path to convert your own PNG or JPEG. After caching the environment and checkpoint, use `uv run --offline --locked unlimited-svg input.png --offline --repair-text -o offline.svg`.
+
+For the repacked MLX checkpoint, use the CLI bundled in the [Hugging Face repository](https://huggingface.co/Bobby99/Unlimited-SVG-MLX-BF16).
 
 ## What the repair changes
 

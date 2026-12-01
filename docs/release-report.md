@@ -18,9 +18,7 @@ One MLX pass generates the SVG. The repair step uses the SVG’s label coordinat
 
 For label 1, the repair step uses the crop to confirm the order and swaps the existing `O` and `3` in the SVG itself. The corrected `GA3Ox1,2` remains editable in the same position.
 
-The first version covers adjacent character swaps in existing horizontal labels that contain ASCII letters and digits. The repair rule requires a unique match at the expected position. This keeps the edits local and leaves missing labels and text drawn as paths to separate methods.
-
-Across 45 additional image–SVG pairs covering 14 distinct source images, the rule made no edits to 72 eligible labels.
+The first version checks existing horizontal labels containing ASCII letters and digits. It applies an adjacent character swap when exactly one candidate matches at the expected position. In 45 additional image–SVG pairs covering 14 source images, all 72 eligible labels stayed as generated.
 
 [Experiment log — Recovering an editable Chinese title from a manually selected path group](prototype-chinese-title.md)
 
