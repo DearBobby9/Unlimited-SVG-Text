@@ -2,6 +2,8 @@
 
 Fix swapped characters in editable Unlimited-SVG labels on macOS. Generate new SVGs on Apple Silicon with Baidu’s original BF16 weights and MLX.
 
+[![Hugging Face · MLX BF16](https://img.shields.io/badge/Hugging_Face-%F0%9F%A4%97_MLX_BF16-FFD21E)](https://huggingface.co/Bobby99/Unlimited-SVG-MLX-BF16)
+
 ## Text repair before and after
 
 ![Original gene diagram beside the baseline and repaired SVG renders. The highlighted labels change from GAO3x1,2 to GA3Ox1,2 and from GAO2ox2 to GA2Oox2.](docs/assets/text-repair-comparison.png)
