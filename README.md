@@ -10,14 +10,14 @@ A diagram can look right even when a gene name or dimension has been misread. Un
 
 The center SVG is the model output. On the right, `repair.py` corrects two character swaps in place. On this development diagram, **7 of 9 selected editable labels** matched the source before repair and **9 of 9** matched after. All **207 changed pixels** fell inside the two repaired labels. [Original image](docs/examples/gene-regulation.jpg) · [Baseline SVG](docs/examples/gene-regulation-baseline.svg) · [Repaired SVG](docs/examples/gene-regulation-repaired.svg)
 
-![Text repair workflow. Select small SVG labels, check source crops with Apple Vision, and apply a unique adjacent swap at the matching position.](docs/assets/text-repair-workflow.png)
+![v0.1.0 workflow for the gene diagram. Check label crops with Apple Vision and apply a unique adjacent swap at the matching position.](docs/assets/text-repair-workflow.png)
 
 ## Quick Start
 
 **Repair an existing SVG.** Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on macOS and run the versioned script with your original image and SVG. It uses prebuilt Apple Vision bindings and prints the edits as JSON. No Xcode or model weights required.
 
 ```bash
-uv run --no-build --script https://github.com/DearBobby9/Unlimited-SVG-Text/releases/download/v0.1.0/repair.py image.png existing.svg repaired.svg
+uv run --no-build --script https://github.com/DearBobby9/Unlimited-SVG-Text/releases/download/v0.2.0/repair.py image.png existing.svg repaired.svg
 ```
 
 To reproduce the report from the project checkout or source ZIP, use the included sample:
@@ -38,7 +38,14 @@ For the repacked MLX checkpoint, use the CLI bundled in the [Hugging Face reposi
 
 ## What the repair changes
 
-Apple Vision reads a source-image crop for each eligible label. The filter selects small, horizontal SVG text of 3–14 characters containing both an ASCII letter and a digit. The tool applies a unique, position-matched adjacent character swap and keeps the label editable. If the OCR step fails during full conversion, the CLI saves the baseline SVG and reports the reason.
+Version 0.2.0 matches Apple Vision readings from two image scales to editable SVG labels by position. It applies supported one-digit corrections and short-label character swaps. With `--review`, the standalone script also reports other text differences and their source image boxes in pixels. To apply a suggestion, pass its ID to `--accept` and use a fresh output filename.
+
+```bash
+uv run --no-build --script experiments/text_repair.py image.png existing.svg reviewed.svg --review
+uv run --no-build --script experiments/text_repair.py image.png reviewed.svg corrected.svg --accept SUGGESTION_ID
+```
+
+If the OCR step fails during full conversion, the CLI saves the baseline SVG and reports the reason.
 
 Generation defaults to greedy decoding. For photos, `--temperature 0.5 --seed 7` is available. Use `--progress` to see token counts during longer runs. The CLI reports decode speed, time to first token, and peak MLX memory.
 

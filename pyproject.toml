@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unlimited-svg-mac"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local SVG generation and short-label repair on Apple Silicon"
 license = "MIT"
 license-files = ["LICENSE", "notices/*.txt"]

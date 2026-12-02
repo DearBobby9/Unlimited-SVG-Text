@@ -10,7 +10,7 @@ The baseline SVG put both labels in the right places near the top of the diagram
 
 *Both renders start from a single generation with the official BF16 weights. Source image adapted from Figure 6 of [Li et al. (2022)](https://www.mdpi.com/1422-0067/23/14/7940), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-## How text repair works
+## How text repair worked in v0.1.0
 
 With `--repair-text` enabled, one MLX pass generates the SVG before the repair step starts. The standalone `repair.py` command starts from an existing SVG and its source image. Both paths filter for small, horizontal text of 3–14 characters containing both an ASCII letter and a digit. Apple Vision reads a crop of the source image at each eligible label’s position.
 

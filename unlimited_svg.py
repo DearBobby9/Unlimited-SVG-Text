@@ -223,11 +223,11 @@ def write_svg(args, destination, *, text_reader=None, repair_text=False, repair_
         try:
             from experiments.text_repair import repair_image_svg
 
-            content, edits = repair_image_svg(content, args.image, repair_weights)
+            content, review = repair_image_svg(content, args.image, repair_weights, with_report=True)
         except (ImportError, OSError, RuntimeError, ValueError) as error:
             print(f"Text repair skipped: {error}. Saving baseline SVG.", file=sys.stderr, flush=True)
         else:
-            print(f"Text repair: {json.dumps(edits, ensure_ascii=False)}", file=sys.stderr, flush=True)
+            print(f"Text repair: {json.dumps(review, ensure_ascii=False)}", file=sys.stderr, flush=True)
     write_svg_bytes(content, destination)
 
 
@@ -242,7 +242,7 @@ def main():
     parser.add_argument("--seed", type=int, help="Optional random seed for nonzero temperature.")
     parser.add_argument("--progress", action="store_true", help="Report every 1,000 generated tokens.")
     parser.add_argument("--repair-text", action="store_true",
-                        help="Use Apple Vision to repair adjacent character swaps.")
+                        help="Check editable SVG labels with Apple Vision, apply supported fixes, and report suggestions.")
     parser.add_argument("--repair-reader-weights", type=Path, metavar="READER_WEIGHTS",
                         help="Enable text repair with additional experimental MLX verification.")
     args = parser.parse_args()
